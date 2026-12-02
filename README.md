@@ -99,7 +99,7 @@ http://localhost:8080/price_dashboard.html
 
 ## 从 WPS 产品清单同步
 
-项目内的 `wps_airscript_product_export.js` 用于读取 WPS 在线表格“TVL备货表格-20240914”中的“产品清单”工作表。脚本按表头名称识别字段：产品状态为“新品”或“正常在售”的记录写入 `products` 并按 ASIN 去重；其他状态写入 `non_active_products`，只显示在看板“非在售产品”页面，不参与 Amazon 抓价。
+项目内的 `wps_airscript_product_export.js` 用于读取 WPS 在线表格“TVL备货表格-20240914”中的“产品清单”工作表。AirScript 将「新品」「正常在售」和其他状态分成两个数组返回；`sync_wps_product_list.py` 读取两组，再按下文的 TVL 五站规则生成正式监控清单。不需要修改 WPS 脚本。
 
 在 WPS 中创建脚本：
 
@@ -109,7 +109,7 @@ http://localhost:8080/price_dashboard.html
 4. 直接运行一次，确认返回结果包含 `products` 和 `stats`。
 5. 在脚本菜单复制 Webhook 链接。
 
-不要把 Script-Token 写进脚本。Webhook 创建后，在 GitHub 仓库 `Settings > Secrets and variables > Actions` 中保存 Webhook 和有效 Token，再由 GitHub Actions 每周调用脚本并更新 `product_list.json`。
+不要把 Script-Token 写进脚本。Webhook 创建后，在 GitHub 仓库 `Settings > Secrets and variables > Actions` 中保存 Webhook 和有效 Token，再由 GitHub Actions 调用脚本并更新 `product_list.json`。
 
 GitHub Secrets 使用以下名称：
 
@@ -121,7 +121,7 @@ TVL、SZTY 和 ASB 的 WPS 同步共用同一个个人 AirScript Token，三个�
 也共用同一并发组，多个任务同时触发时会排队执行；任务开始时会重新检出最新 `main`，避免
 排队期间产品清单更新后发生自动提交冲突。
 
-工作流 `.github/workflows/weekly_wps_product_sync.yml` 每周一 UTC 01:30（北京时间 09:30）同步一次，比每日 UTC 02:20 的价格抓取提前 50 分钟。也可以在 GitHub Actions 中手动运行 `Weekly WPS Product List Sync`。
+TVL 工作流 `.github/workflows/weekly_wps_product_sync.yml` 每天计划在 UTC 01:30（北京时间 09:30）同步，也可以在 GitHub Actions 中手动运行 `Daily WPS Product List Sync`。
 
 ## 爬虫策略
 
@@ -158,6 +158,8 @@ Amazon 还可能出现验证码、地区价格差异或临时屏蔽。脚本会�
 6. `https://price.tentoki.online` 从 D1 读取数据，并通过顶部按钮切换英国、德国、法国、意大利和西班牙。
 
 原法国 GitHub Pages 工作流仅保留手动刷新和静态回退，不再每天重复抓取。
+
+TVL 五站统一抓取有有效 ASIN、且 WPS 产品状态不是「已清完」或「未上架」的商品。状态为空的有效 ASIN 也纳入；无法按 ASIN 抓价的 SKU 不进入抓价队列。多个 SKU 共用 ASIN 时只抓一次，优先使用原在售行。看板的「产品状态」来自 WPS，独立于「抓取状态」，并可按列筛选和导出。
 
 五站共用看板的筛选区提供“下载当前筛选 Excel”，导出顶部筛选、商品明细列筛选及成功/历史价状态筛选后实际显示的商品；商品明细和重点关注页面仍分别保留全部数据与重点关注专用导出。
 

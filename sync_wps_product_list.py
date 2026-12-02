@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 import urllib.error
@@ -13,6 +14,7 @@ from urllib.parse import urlparse
 
 
 ALLOWED_HOSTS = {"www.kdocs.cn", "kdocs.cn"}
+TVL_EXCLUDED_STATUSES = ("已清完", "未上架")
 
 
 def utc_now_iso() -> str:
@@ -67,18 +69,44 @@ def call_airscript(webhook: str, token: str) -> dict[str, Any]:
     return result
 
 
-def validate_result(result: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def validate_result(
+    result: dict[str, Any], *, require_active: bool = True,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     products = result.get("products")
     non_active = result.get("non_active_products")
     if not isinstance(products, list) or not isinstance(non_active, list):
         raise RuntimeError("WPS result must contain products and non_active_products arrays")
-    if not products:
+    if require_active and not products:
         raise RuntimeError("WPS result contains no active products; refusing to replace product_list.json")
 
     invalid_active = [item for item in products if not isinstance(item, dict) or not item.get("asin") or not item.get("url")]
     if invalid_active:
         raise RuntimeError(f"WPS result contains {len(invalid_active)} invalid active products")
     return products, non_active
+
+
+def partition_tvl_catalog(
+    products: list[dict[str, Any]], non_active: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    active_by_asin: dict[str, dict[str, Any]] = {}
+    skipped = []
+    # Prefer the previously active row when multiple WPS SKUs share an ASIN.
+    for source in (*products, *non_active):
+        asin = str(source.get("asin") or "").strip().upper()
+        status = str(source.get("product_status") or "").strip()
+        valid_asin = re.fullmatch(r"[A-Z0-9]{10}", asin) is not None
+        if valid_asin and status not in TVL_EXCLUDED_STATUSES:
+            active_by_asin.setdefault(asin, {
+                **source, "asin": asin, "id": asin, "enabled": True,
+                "url": f"https://www.amazon.fr/dp/{asin}",
+            })
+        else:
+            skipped.append(({**source, "enabled": False}, asin if valid_asin else None))
+    # The dashboard stores prices per ASIN. An excluded duplicate must not
+    # override an eligible sibling with the same ASIN during catalog upload.
+    return list(active_by_asin.values()), [
+        item for item, asin in skipped if asin not in active_by_asin
+    ]
 
 
 def build_payload(
@@ -207,14 +235,24 @@ def main() -> int:
     args = parse_args()
     try:
         result = call_airscript(required_env("WPS_SCRIPT_WEBHOOK"), required_env("WPS_AIRSCRIPT_TOKEN"))
-        products, non_active = validate_result(result)
-        products, non_active = include_additional_active_statuses(
-            products,
-            non_active,
-            args.additional_active_status,
+        market = args.market.upper()
+        tvl_catalog = (
+            market == "FR" and result.get("account_key", "primary") == "primary"
+            and not args.include_all_valid_asins
         )
-        if args.include_all_valid_asins:
-            products, non_active = include_all_valid_asins(products, non_active)
+        products, non_active = validate_result(result, require_active=not tvl_catalog)
+        if tvl_catalog:
+            products, non_active = partition_tvl_catalog(products, non_active)
+            if not products:
+                raise RuntimeError("WPS result contains no eligible TVL ASINs; refusing to replace product_list.json")
+        else:
+            products, non_active = include_additional_active_statuses(
+                products,
+                non_active,
+                args.additional_active_status,
+            )
+            if args.include_all_valid_asins:
+                products, non_active = include_all_valid_asins(products, non_active)
         products, non_active = filter_by_isku_prefix(
             products,
             non_active,
@@ -224,13 +262,19 @@ def main() -> int:
             result,
             products,
             non_active,
-            args.market.upper(),
+            market,
             args.site,
             args.source,
         )
-        payload["filter"]["product_status"].extend(args.additional_active_status)
-        if args.include_all_valid_asins:
+        if tvl_catalog:
+            payload["filter"] = {
+                "excluded_product_statuses": list(TVL_EXCLUDED_STATUSES),
+                "valid_asin_required": True,
+            }
+        elif args.include_all_valid_asins:
             payload["filter"] = {"product_status": "all", "valid_asin_required": True}
+        else:
+            payload["filter"]["product_status"].extend(args.additional_active_status)
         if args.isku_prefix:
             payload["filter"]["isku_prefix"] = args.isku_prefix.strip().upper()
         payload["stats"] = dict(payload.get("stats") or {})

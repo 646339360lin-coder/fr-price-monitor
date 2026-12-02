@@ -241,6 +241,7 @@
                 <th data-filter-key="msrp_price">MSRP</th>
                 <th data-filter-key="discount_percent">折扣</th>
                 <th data-filter-key="promotion_status">促销</th>
+                <th data-filter-key="product_status" hidden>产品状态</th>
                 <th data-filter-key="status">状态</th>
                 <th data-filter-key="memo">备忘</th>
                 <th data-filter-key="scraped_at">抓取时间</th>
@@ -275,6 +276,7 @@
                 <th data-filter-key="msrp_price">MSRP</th>
                 <th data-filter-key="discount_percent">折扣</th>
                 <th data-filter-key="promotion_status">促销</th>
+                <th data-filter-key="product_status" hidden>产品状态</th>
                 <th data-filter-key="status">状态</th>
                 <th data-filter-key="memo">备忘</th>
                 <th data-filter-key="scraped_at">抓取时间</th>
@@ -414,6 +416,7 @@
       };
       const ACCOUNT_SUBDOMAIN = window.location.hostname.toLowerCase().split(".")[0];
       const ACCOUNT = ["szty", "asb"].includes(ACCOUNT_SUBDOMAIN) ? ACCOUNT_SUBDOMAIN : "primary";
+      const SHOW_PRODUCT_STATUS = ACCOUNT === "primary";
       const ACCOUNT_LABELS = { primary: "", szty: "SZTY ", asb: "ASB " };
       const ACCOUNT_MARKETS = ACCOUNT === "primary" ? ["UK", "DE", "FR", "IT", "ES"] : ["NL"];
       const requestedMarket = new URLSearchParams(window.location.search).get("market")?.toUpperCase();
@@ -888,6 +891,7 @@
           msrp_price: msrp === null ? null : fmt.format(msrp),
           discount_percent: discount > 0 ? `${numberFmt.format(discount)}%` : null,
           promotion_status: item.promotion_status || "无促销",
+          product_status: item.product_status,
           status: item.status,
           memo: note.text?.trim() ? "有备忘" : "无备忘",
           scraped_at: item.scraped_at?.slice(0, 10),
@@ -1199,6 +1203,7 @@
           item.rating,
           item.review_count,
           item.monthly_sales_label,
+          SHOW_PRODUCT_STATUS ? item.product_status : null,
           item.status,
           item.promotion_status,
           note.text,
@@ -1321,6 +1326,7 @@
         const showImage = Boolean(options.showImage);
         const showMemo = options.showMemo !== false;
         const showManage = Boolean(options.showManage);
+        const showProductStatus = SHOW_PRODUCT_STATUS && tableId !== "competitor";
         const emptyMessage = options.emptyMessage || "暂无数据";
         document.querySelector(selector).innerHTML = rows.length ? rows.map((item) => {
           const current = price(item.current_price);
@@ -1344,6 +1350,7 @@
             <td${markedCellAttributes(tableId, item, "msrp_price")}>${msrp === null ? "-" : fmt.format(msrp)}</td>
             <td${markedCellAttributes(tableId, item, "discount_percent")}>${discount > 0 ? `<span class="badge good">${discount.toFixed(0)}%</span>` : "-"}</td>
             <td${markedCellAttributes(tableId, item, "promotion_status")}>${renderPromotions(item.promotion_status)}</td>
+            ${showProductStatus ? `<td${markedCellAttributes(tableId, item, "product_status")}><span class="badge">${escapeHtml(item.product_status || "未填写")}</span></td>` : ""}
             <td${markedCellAttributes(tableId, item, "status")}><span class="badge ${statusBadgeClass(item.status)}">${escapeHtml(item.status || "-")}</span></td>
             ${showMemo ? `
             <td class="memo-cell${markedCellStyle(tableId, item, "memo") ? " cell-marked" : ""}"${markedCellStyle(tableId, item, "memo")}>
@@ -1356,7 +1363,7 @@
             <td class="muted${markedCellStyle(tableId, item, "scraped_at") ? " cell-marked" : ""}"${markedCellStyle(tableId, item, "scraped_at")}>${escapeHtml(item.scraped_at || "-")}</td>
             ${showManage ? `<td><button class="competitor-manage" type="button" data-asin="${escapeHtml(asin)}" data-active="${item.active ? "1" : "0"}">${item.active ? "暂停跟踪" : "恢复跟踪"}</button></td>` : ""}
           </tr>`;
-        }).join("") : `<tr><td class="muted" colspan="${15 + (showImage ? 1 : 0) + (showFocus ? 1 : 0) + (showMemo ? 1 : 0) + (showManage ? 1 : 0)}">${escapeHtml(emptyMessage)}</td></tr>`;
+        }).join("") : `<tr><td class="muted" colspan="${15 + Number(showProductStatus) + Number(showImage) + Number(showFocus) + Number(showMemo) + Number(showManage)}">${escapeHtml(emptyMessage)}</td></tr>`;
       }
 
       function renderShellOpportunity() {
@@ -1748,6 +1755,7 @@
           "MSRP EUR",
           "折扣比例",
           "促销状态",
+          ...(SHOW_PRODUCT_STATUS ? ["产品状态"] : []),
           "抓取状态",
           "备忘",
           "备忘日期",
@@ -1772,6 +1780,7 @@
             price(item.msrp_price) ?? "",
             item.discount_percent || "",
             item.promotion_status || "",
+            ...(SHOW_PRODUCT_STATUS ? [item.product_status || ""] : []),
             item.status || "",
             note.text || "",
             note.updated_at || "",
@@ -1944,6 +1953,10 @@
         }
         document.querySelector("#minPrice").placeholder = MARKET_META.currency;
         document.querySelector("#maxPrice").placeholder = MARKET_META.currency;
+        document.querySelectorAll('th[data-filter-key="product_status"]').forEach((header) => {
+          header.hidden = !SHOW_PRODUCT_STATUS;
+          if (SHOW_PRODUCT_STATUS) header.nextElementSibling.textContent = "抓取状态";
+        });
         initializeColumnFilters();
         const [latest, source, , competitors] = await Promise.all([
           loadJson(`/api/market/${MARKET}/latest`, { products: [] }),

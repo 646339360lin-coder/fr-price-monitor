@@ -243,13 +243,21 @@ async function marketList(request, env) {
 
 async function latestPrices(request, env, market) {
   const db = readSession(env);
+  const account = accountKey(env);
+  const monitoredOnly = account === "primary"
+    ? `AND EXISTS (
+         SELECT 1 FROM products AS p
+         WHERE p.account_key = l.account_key AND p.market = l.market
+           AND p.asin = l.asin AND p.active = 1
+       )`
+    : "";
   const result = await db.prepare(
-    `SELECT record_json FROM latest_prices
-     WHERE account_key = ? AND market = ? ORDER BY asin`
-  ).bind(accountKey(env), market).all();
+    `SELECT l.record_json FROM latest_prices AS l
+     WHERE l.account_key = ? AND l.market = ? ${monitoredOnly} ORDER BY l.asin`
+  ).bind(account, market).all();
   const run = await db.prepare(
     `SELECT generated_at FROM market_runs WHERE account_key = ? AND market = ?`
-  ).bind(accountKey(env), market).first();
+  ).bind(account, market).first();
   return json({
     generated_at: run?.generated_at || null,
     market,
