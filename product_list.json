@@ -3,7 +3,7 @@
   "market": "FR",
   "site": "Amazon.fr",
   "source": "WPS AirScript: TVL备货表格-20240914 / 产品清单",
-  "synced_at": "2026-12-04T02:14:09Z",
+  "synced_at": "2026-12-05T09:26:07Z",
   "schema_version": 1,
   "filter": {
     "excluded_product_statuses": [
