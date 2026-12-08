@@ -3,7 +3,7 @@
   "market": "FR",
   "site": "Amazon.fr",
   "source": "WPS AirScript: TVL备货表格-20240914 / 产品清单",
-  "synced_at": "2026-12-07T10:08:08Z",
+  "synced_at": "2026-12-08T12:01:04Z",
   "schema_version": 1,
   "filter": {
     "excluded_product_statuses": [
@@ -13,8 +13,8 @@
     "valid_asin_required": true
   },
   "stats": {
-    "exported_non_active_products": 188,
-    "exported_products": 388,
+    "exported_non_active_products": 186,
+    "exported_products": 390,
     "skipped_duplicate": 1,
     "skipped_invalid_asin": 0,
     "source_rows": 977
@@ -5139,6 +5139,46 @@
       "style": "精孔透明壳+2白片超声波",
       "type": "清水壳-3in1",
       "url": "https://www.amazon.fr/dp/B0HTDK6DP7"
+    },
+    {
+      "asin": "B0HV48KK5X",
+      "brand": "Tentoki",
+      "category": "清水壳-单壳",
+      "enabled": true,
+      "fnsku": "X002RGHYQ1",
+      "id": "B0HV48KK5X",
+      "isku": "TVL578",
+      "manufacturer_model": "",
+      "model": "Realme Note 70-4G/Realme Note 70T-4G",
+      "name": "清水壳-单壳 精孔透明壳 Realme Note 70-4G/Realme Note 70T-4G 单壳",
+      "phone_brand": "Realme",
+      "product_status": "新品",
+      "sku": "QSK-Realme Note 70 / Note 70T",
+      "source_row": "578",
+      "spec": "单壳",
+      "style": "精孔透明壳",
+      "type": "清水壳-单壳",
+      "url": "https://www.amazon.fr/dp/B0HV48KK5X"
+    },
+    {
+      "asin": "B0HV4F8KPX",
+      "brand": "Tentoki",
+      "category": "清水壳-3in1",
+      "enabled": true,
+      "fnsku": "X002RGRT61",
+      "id": "B0HV4F8KPX",
+      "isku": "TVL579",
+      "manufacturer_model": "",
+      "model": "Realme Note 70-4G/Realme Note 70T-4G",
+      "name": "清水壳-3in1 精孔透明壳+2白片 Realme Note 70-4G/Realme Note 70T-4G 1壳+2膜",
+      "phone_brand": "Realme",
+      "product_status": "新品",
+      "sku": "QSK3in1-Realme Note 70 / Note 70T",
+      "source_row": "579",
+      "spec": "1壳+2膜",
+      "style": "精孔透明壳+2白片",
+      "type": "清水壳-3in1",
+      "url": "https://www.amazon.fr/dp/B0HV4F8KPX"
     },
     {
       "asin": "B08D9LDZHD",
@@ -11501,46 +11541,6 @@
       "style": "精孔透明壳",
       "type": "清水壳-单壳",
       "url": "https://www.amazon.fr/dp/B0HRK2V2SZ"
-    },
-    {
-      "asin": "",
-      "brand": "Tentoki",
-      "category": "清水壳-单壳",
-      "enabled": false,
-      "fnsku": "",
-      "id": "source-row-577",
-      "isku": "TVL578",
-      "manufacturer_model": "",
-      "model": "Realme Note 70-4G/Realme Note 70T-4G",
-      "name": "清水壳-单壳 精孔透明壳 Realme Note 70-4G/Realme Note 70T-4G 单壳",
-      "phone_brand": "",
-      "product_status": "0",
-      "sku": "QSK-Realme Note 70 / Note 70T",
-      "source_row": "578",
-      "spec": "单壳",
-      "style": "精孔透明壳",
-      "type": "清水壳-单壳",
-      "url": ""
-    },
-    {
-      "asin": "",
-      "brand": "Tentoki",
-      "category": "清水壳-3in1",
-      "enabled": false,
-      "fnsku": "",
-      "id": "source-row-578",
-      "isku": "TVL579",
-      "manufacturer_model": "",
-      "model": "Realme Note 70-4G/Realme Note 70T-4G",
-      "name": "清水壳-3in1 精孔透明壳+2白片 Realme Note 70-4G/Realme Note 70T-4G 1壳+2膜",
-      "phone_brand": "",
-      "product_status": "0",
-      "sku": "QSK3in1-Realme Note 70 / Note 70T",
-      "source_row": "579",
-      "spec": "1壳+2膜",
-      "style": "精孔透明壳+2白片",
-      "type": "清水壳-3in1",
-      "url": ""
     }
   ]
 }
