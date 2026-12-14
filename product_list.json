@@ -3,7 +3,7 @@
   "market": "FR",
   "site": "Amazon.fr",
   "source": "WPS AirScript: TVL备货表格-20240914 / 产品清单",
-  "synced_at": "2026-12-13T14:42:49Z",
+  "synced_at": "2026-12-14T15:58:46Z",
   "schema_version": 1,
   "filter": {
     "excluded_product_statuses": [
@@ -13,8 +13,8 @@
     "valid_asin_required": true
   },
   "stats": {
-    "exported_non_active_products": 189,
-    "exported_products": 387,
+    "exported_non_active_products": 190,
+    "exported_products": 386,
     "skipped_duplicate": 1,
     "skipped_invalid_asin": 0,
     "source_rows": 977
@@ -2279,26 +2279,6 @@
       "style": "精孔透明壳+2白片",
       "type": "清水壳-3in1",
       "url": "https://www.amazon.fr/dp/B0DZ298JBH"
-    },
-    {
-      "asin": "B0DZ2F1KM8",
-      "brand": "Tentoki",
-      "category": "清水壳-单壳",
-      "enabled": true,
-      "fnsku": "X0028ZOWMZ",
-      "id": "B0DZ2F1KM8",
-      "isku": "TVL326",
-      "manufacturer_model": "SX A26-5G（精孔）",
-      "model": "Samsung Galaxy A26 5G",
-      "name": "清水壳-单壳 精孔透明壳 Samsung Galaxy A26 5G 单壳",
-      "phone_brand": "Samsung",
-      "product_status": "正常在售",
-      "sku": "QSK-Samsung Galaxy A26 5G",
-      "source_row": "326",
-      "spec": "单壳",
-      "style": "精孔透明壳",
-      "type": "清水壳-单壳",
-      "url": "https://www.amazon.fr/dp/B0DZ2F1KM8"
     },
     {
       "asin": "B0DZ2DH5TB",
@@ -5581,26 +5561,6 @@
       "url": "https://www.amazon.fr/dp/B0DCBVF225"
     },
     {
-      "asin": "B0CLL912SJ",
-      "brand": "Tentoki",
-      "category": "一代除尘仓",
-      "enabled": true,
-      "fnsku": "X001W5N5ZR",
-      "id": "B0CLL912SJ",
-      "isku": "TVL156",
-      "manufacturer_model": "",
-      "model": "ip14pro",
-      "name": "一代除尘仓 高清 ip14pro 2片装",
-      "phone_brand": "iPhone",
-      "product_status": "清货",
-      "sku": "Auto-Dust-iPhone 14 Pro-B",
-      "source_row": "156",
-      "spec": "2片装",
-      "style": "高清",
-      "type": "一代除尘仓",
-      "url": "https://www.amazon.fr/dp/B0CLL912SJ"
-    },
-    {
       "asin": "B094N4QVFJ",
       "brand": "Tentoki",
       "category": "裸片",
@@ -6039,6 +5999,26 @@
       "style": "精孔透明壳",
       "type": "清水壳-单壳",
       "url": "https://www.amazon.fr/dp/B0DZ2DC5ZV"
+    },
+    {
+      "asin": "B0DZ2F1KM8",
+      "brand": "Tentoki",
+      "category": "清水壳-单壳",
+      "enabled": true,
+      "fnsku": "X0028ZOWMZ",
+      "id": "B0DZ2F1KM8",
+      "isku": "TVL326",
+      "manufacturer_model": "SX A26-5G（精孔）",
+      "model": "Samsung Galaxy A26 5G",
+      "name": "清水壳-单壳 精孔透明壳 Samsung Galaxy A26 5G 单壳",
+      "phone_brand": "Samsung",
+      "product_status": "清货",
+      "sku": "QSK-Samsung Galaxy A26 5G",
+      "source_row": "326",
+      "spec": "单壳",
+      "style": "精孔透明壳",
+      "type": "清水壳-单壳",
+      "url": "https://www.amazon.fr/dp/B0DZ2F1KM8"
     },
     {
       "asin": "B0DZ2CCCHH",
@@ -6752,7 +6732,7 @@
       "model": "Realme Note 60",
       "name": "清水壳-单壳 精孔透明壳 Realme Note 60 单壳",
       "phone_brand": "Realme",
-      "product_status": "从未补货",
+      "product_status": "清货",
       "sku": "QSK-Realme Note 60",
       "source_row": "431",
       "spec": "单壳",
@@ -9661,6 +9641,26 @@
       "style": "精孔透明壳",
       "type": "清水壳-单壳",
       "url": "https://www.amazon.fr/dp/B0DCBRK34F"
+    },
+    {
+      "asin": "B0CLL912SJ",
+      "brand": "Tentoki",
+      "category": "一代除尘仓",
+      "enabled": false,
+      "fnsku": "X001W5N5ZR",
+      "id": "B0CLL912SJ",
+      "isku": "TVL156",
+      "manufacturer_model": "",
+      "model": "ip14pro",
+      "name": "一代除尘仓 高清 ip14pro 2片装",
+      "phone_brand": "iPhone",
+      "product_status": "已清完",
+      "sku": "Auto-Dust-iPhone 14 Pro-B",
+      "source_row": "156",
+      "spec": "2片装",
+      "style": "高清",
+      "type": "一代除尘仓",
+      "url": "https://www.amazon.fr/dp/B0CLL912SJ"
     },
     {
       "asin": "B0CY2L8L7K",
