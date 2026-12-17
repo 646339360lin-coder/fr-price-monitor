@@ -3,7 +3,7 @@
   "market": "FR",
   "site": "Amazon.fr",
   "source": "WPS AirScript: TVL备货表格-20240914 / 产品清单",
-  "synced_at": "2026-12-16T12:40:10Z",
+  "synced_at": "2026-12-17T07:30:13Z",
   "schema_version": 1,
   "filter": {
     "excluded_product_statuses": [
@@ -13,8 +13,8 @@
     "valid_asin_required": true
   },
   "stats": {
-    "exported_non_active_products": 190,
-    "exported_products": 386,
+    "exported_non_active_products": 191,
+    "exported_products": 385,
     "skipped_duplicate": 1,
     "skipped_invalid_asin": 0,
     "source_rows": 977
@@ -5541,26 +5541,6 @@
       "url": "https://www.amazon.fr/dp/B0D9N3KZQB"
     },
     {
-      "asin": "B0DCBVF225",
-      "brand": "Tentoki",
-      "category": "清水壳-3in1",
-      "enabled": true,
-      "fnsku": "X0023INUDJ",
-      "id": "B0DCBVF225",
-      "isku": "TVL135",
-      "manufacturer_model": "红米A1 4G国外/红米A2（精孔）",
-      "model": "Xiaomi Redmi A1 4G / Redmi A2 4G",
-      "name": "清水壳-3in1 精孔透明壳+2丝印 Xiaomi Redmi A1 4G / Redmi A2 4G 1壳+2膜",
-      "phone_brand": "Xiaomi",
-      "product_status": "清货",
-      "sku": "QSK3in1-Redmi A1 / A2 4G",
-      "source_row": "135",
-      "spec": "1壳+2膜",
-      "style": "精孔透明壳+2丝印",
-      "type": "清水壳-3in1",
-      "url": "https://www.amazon.fr/dp/B0DCBVF225"
-    },
-    {
       "asin": "B094N4QVFJ",
       "brand": "Tentoki",
       "category": "裸片",
@@ -9621,6 +9601,26 @@
       "style": "精孔透明壳+2丝印",
       "type": "清水壳-3in1",
       "url": "https://www.amazon.fr/dp/B0DCBSHHFP"
+    },
+    {
+      "asin": "B0DCBVF225",
+      "brand": "Tentoki",
+      "category": "清水壳-3in1",
+      "enabled": false,
+      "fnsku": "X0023INUDJ",
+      "id": "B0DCBVF225",
+      "isku": "TVL135",
+      "manufacturer_model": "红米A1 4G国外/红米A2（精孔）",
+      "model": "Xiaomi Redmi A1 4G / Redmi A2 4G",
+      "name": "清水壳-3in1 精孔透明壳+2丝印 Xiaomi Redmi A1 4G / Redmi A2 4G 1壳+2膜",
+      "phone_brand": "Xiaomi",
+      "product_status": "已清完",
+      "sku": "QSK3in1-Redmi A1 / A2 4G",
+      "source_row": "135",
+      "spec": "1壳+2膜",
+      "style": "精孔透明壳+2丝印",
+      "type": "清水壳-3in1",
+      "url": "https://www.amazon.fr/dp/B0DCBVF225"
     },
     {
       "asin": "B0DCBRK34F",
