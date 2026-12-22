@@ -3,7 +3,7 @@
   "market": "FR",
   "site": "Amazon.fr",
   "source": "WPS AirScript: TVL备货表格-20240914 / 产品清单",
-  "synced_at": "2026-12-21T07:32:56Z",
+  "synced_at": "2026-12-22T07:42:44Z",
   "schema_version": 1,
   "filter": {
     "excluded_product_statuses": [
@@ -6052,7 +6052,7 @@
       "model": "iPhone Air",
       "name": "清水壳-单壳 精孔透明壳 iPhone Air 单壳",
       "phone_brand": "iPhone",
-      "product_status": "从未补货",
+      "product_status": "清货",
       "sku": "QSK-iP17PL",
       "source_row": "358",
       "spec": "单壳",
