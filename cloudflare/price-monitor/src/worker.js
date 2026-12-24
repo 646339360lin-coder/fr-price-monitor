@@ -189,11 +189,20 @@ async function ingest(request, env) {
   ];
 
   await env.DB.batch(statements);
-  await env.DB.prepare(
-    `DELETE FROM price_history
-     WHERE account_key = ? AND market = ?
-       AND scraped_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-180 days')`
-  ).bind(accountKey(env), market).run();
+  // Bound retention maintenance so a large historical backlog cannot abort a committed ingest.
+  try {
+    await env.DB.prepare(
+      `DELETE FROM price_history
+       WHERE id IN (
+         SELECT id FROM price_history
+         WHERE account_key = ? AND market = ?
+           AND scraped_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-90 days')
+         ORDER BY scraped_at, id LIMIT 1000
+       )`
+    ).bind(accountKey(env), market).run();
+  } catch (error) {
+    console.warn("Price history cleanup deferred", market, String(error?.message || error));
+  }
 
   return json({
     ok: true,
@@ -277,7 +286,7 @@ async function priceHistory(request, env, market, url) {
   if (!requestedAsins.length && !weekly) {
     return json({ error: "Provide up to 5 ASINs or use scope=weekly" }, 400);
   }
-  const historyDays = weekly ? 7 : 180;
+  const historyDays = weekly ? 7 : 90;
   let query =
     `SELECT record_json FROM price_history
      WHERE account_key = ? AND market = ?
