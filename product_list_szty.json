@@ -3,7 +3,7 @@
   "market": "NL",
   "site": "Amazon.nl",
   "source": "WPS AirScript: SZTY备货表格-20260428 / 产品清单",
-  "synced_at": "2026-12-20T19:51:20Z",
+  "synced_at": "2026-12-27T20:27:57Z",
   "schema_version": 1,
   "filter": {
     "product_status": "all",
