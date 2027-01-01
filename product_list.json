@@ -3,7 +3,7 @@
   "market": "FR",
   "site": "Amazon.fr",
   "source": "WPS AirScript: TVL备货表格-20240914 / 产品清单",
-  "synced_at": "2026-12-31T08:13:03Z",
+  "synced_at": "2027-01-01T08:40:15Z",
   "schema_version": 1,
   "filter": {
     "excluded_product_statuses": [
@@ -13,8 +13,8 @@
     "valid_asin_required": true
   },
   "stats": {
-    "exported_non_active_products": 191,
-    "exported_products": 385,
+    "exported_non_active_products": 192,
+    "exported_products": 384,
     "skipped_duplicate": 1,
     "skipped_invalid_asin": 0,
     "source_rows": 977
@@ -5621,26 +5621,6 @@
       "url": "https://www.amazon.fr/dp/B0DRC4GQ31"
     },
     {
-      "asin": "B0DRWWBVS1",
-      "brand": "Tentoki",
-      "category": "清水壳-单壳",
-      "enabled": true,
-      "fnsku": "X0027K4APZ",
-      "id": "B0DRWWBVS1",
-      "isku": "TVL263",
-      "manufacturer_model": "SX A16-5G精孔",
-      "model": "Samsung Galaxy A16 5G",
-      "name": "清水壳-单壳 精孔透明壳 Samsung Galaxy A16 5G 单壳",
-      "phone_brand": "Samsung",
-      "product_status": "清货",
-      "sku": "QSK-Samsung Galaxy A16 5G",
-      "source_row": "263",
-      "spec": "单壳",
-      "style": "精孔透明壳",
-      "type": "清水壳-单壳",
-      "url": "https://www.amazon.fr/dp/B0DRWWBVS1"
-    },
-    {
       "asin": "B0DRX8GRCJ",
       "brand": "Tentoki",
       "category": "清水壳-单壳",
@@ -11021,6 +11001,26 @@
       "style": "精孔透明壳+2白片",
       "type": "清水壳-3in1",
       "url": "https://www.amazon.fr/dp/B0DQP7HJ7X"
+    },
+    {
+      "asin": "B0DRWWBVS1",
+      "brand": "Tentoki",
+      "category": "清水壳-单壳",
+      "enabled": false,
+      "fnsku": "X0027K4APZ",
+      "id": "B0DRWWBVS1",
+      "isku": "TVL263",
+      "manufacturer_model": "SX A16-5G精孔",
+      "model": "Samsung Galaxy A16 5G",
+      "name": "清水壳-单壳 精孔透明壳 Samsung Galaxy A16 5G 单壳",
+      "phone_brand": "Samsung",
+      "product_status": "已清完",
+      "sku": "QSK-Samsung Galaxy A16 5G",
+      "source_row": "263",
+      "spec": "单壳",
+      "style": "精孔透明壳",
+      "type": "清水壳-单壳",
+      "url": "https://www.amazon.fr/dp/B0DRWWBVS1"
     },
     {
       "asin": "B0DRX7122C",
